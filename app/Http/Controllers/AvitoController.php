@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exports\AvitoExport;
+use App\Exports\AvitoForvardExport;
 use App\Exports\AvitoKazanExport;
 use App\Exports\AvitoLaparetMoscowExport;
 use App\Exports\AvitoMillenniumExport;
@@ -47,6 +48,22 @@ class AvitoController extends Controller
 
         $url = Storage::disk('avito')->url($filename);
         $type = 'laparet-moscow';
+        return view('exports.avito.url', compact('url', 'type'));
+    }
+
+    /**
+     * @throws Exception
+     * @throws \PhpOffice\PhpSpreadsheet\Writer\Exception
+     */
+    public function export_forvard(Request $request): View
+    {
+        $data = $request->except(['_token']);
+
+        $filename = 'avito/forvard/FORVARD-'.date('Y-m-d_His').'.xlsx';
+        Excel::store(new AvitoForvardExport($data), $filename, 'avito');
+
+        $url = Storage::disk('avito')->url($filename);
+        $type = 'forvard';
         return view('exports.avito.url', compact('url', 'type'));
     }
 
@@ -124,6 +141,18 @@ class AvitoController extends Controller
                 $data['communication'] = [
                     'phone_and_message' => 'selected',
                     'only_message' => '',
+                    'only_phone' => '',
+                ];
+                break;
+            case 'forvard':
+                $data['color'] = 'text-bg-warning';
+                $data['title'] = 'Автозагрузка Авито FORVARD';
+                $data['phone'] = '89150072659';
+                $data['manager_name'] = 'Менеджер';
+                $data['address'] = 'пгт. Новоивановское, Западная ул., с100';
+                $data['communication'] = [
+                    'phone_and_message' => '',
+                    'only_message' => 'selected',
                     'only_phone' => '',
                 ];
                 break;

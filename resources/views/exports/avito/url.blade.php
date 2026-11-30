@@ -14,6 +14,9 @@
                 @case('laparet-moscow')
                     <div class="text-bg-warning p-3"><h1 class="display-6">Автозагрузка Авито Laparet-Запад</h1></div>
                     @break
+                @case('forvard')
+                    <div class="text-bg-warning p-3"><h1 class="display-6">Автозагрузка Авито FORVARD</h1></div>
+                    @break
                 @case('laparet-kazan')
                     <div class="text-bg-info p-3"><h1 class="display-6">Автозагрузка Авито Laparet-Казань</h1></div>
                     @break

@@ -1,0 +1,88 @@
+<?php
+
+namespace App\Exports;
+
+use App\Models\AvitoTwoExcel;
+use App\Models\Discount;
+use App\Models\LeedoProduct;
+use App\Models\PixmosaicNew;
+use App\Traits\Avito\ExportConstruct;
+use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
+use Maatwebsite\Excel\Concerns\FromView;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
+use PhpOffice\PhpSpreadsheet\Cell\DefaultValueBinder;
+use App\Models\Product;
+
+class AvitoForvardExport extends DefaultValueBinder implements FromView, WithCustomValueBinder
+{
+    use ExportConstruct;
+
+    public function view(): View
+    {
+        set_time_limit(90);
+
+//              ==================BAUSERVIS====================
+
+        $laparets = Product::where([
+            ['GroupProduct', '01 Плитка'],
+            ['Element_code', '!=', 'х9999282648'],
+            ['Name', 'not like', '%ставк%'],
+            ['Name', 'not like', '%ступен%'],
+            ['Name', 'not like', '%пецэлем%'],
+            ['balanceCount', '>=', 5],
+            ['RMPrice', '>=', 1500],
+            ['RMPrice', '!=', ''],
+            ['Picture', '!=', ''],
+        ])
+            ->where(function (Builder $query) {
+                $query->where('Producer_Brand', 'Laparet');
+                $query->orWhere('Producer_Brand', 'Ceradim');
+            })
+            ->whereColumn('RMPrice', '>', 'Price')
+            ->get()
+            ->filter(function (Product $product) {
+                $length = (int)$product->Lenght;
+                $height = (int)$product->Height;
+                return ($length >= 119 && $length <= 121 && $height >= 59 && $height <= 61)         //60x120
+                    || ($length >= 59 && $length <= 61 && $height >= 59 && $height <= 61)           //60x60
+                    || ($length >= 79 && $length <= 81 && $height >= 79 && $height <= 81)           //80x80
+                    || ($length >= 159 && $length <= 161 && $height >= 79 && $height <= 81)         //80x160
+                    || ($length >= 119 && $length <= 121 && $height >= 119 && $height <= 121)       //120x120
+                    || ($length >= 119 && $length <= 121 && $height >= 19 && $height <= 21)         //20x120
+                    || ($length >= 59 && $length <= 61 && $height >= 14 && $height <= 16);          //15x60
+            });
+
+
+        //      ===================DISCOUNTS==================
+
+//        $discounts = Discount::whereAccount('Laparet-Запад')->get();
+//        $discounts_all = [];
+//        foreach ($discounts as $discount) {
+//            $discounts_all[$discount->name] = ['discount' => $discount->discount, 'additional' => $discount->additional];
+//        }
+
+        $discounts_all = [
+            'Laparet' => [
+                'discount'      => 0,
+                'additional'    => 'По умолчанию',
+            ],
+            'Ceradim' => [
+                'discount'      => 0,
+                'additional'    => 'По умолчанию',
+            ],
+        ];
+
+
+        return view('exports.avito.forvard', [
+            'laparets' => $laparets,
+            'phone' => $this->phone,
+            'name' => $this->name,
+            'contact_method' => $this->contact_method,
+            'address' => $this->address,
+            'add_description_first' => $this->add_description_first,
+            'add_description' => $this->add_description_last,
+            'discounts' => $discounts_all,
+        ]);
+    }
+}
