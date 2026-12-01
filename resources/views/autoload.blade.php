@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://service-plitka.ru/">
     <meta property="og:title" content="АвтоЛоад — автозагрузка на Авито под ключ">
     <meta property="og:description" content="Формируем файл автозагрузки из вашего ассортимента, публикуем товары на Авито и обучаем команду.">
-    <meta property="og:image" content="https://service-plitka.ru/og-image.jpg">
+    <meta property="og:image" content="{{Storage::disk('no_image')->url('auto.png')}}">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="АвтоЛоад — автозагрузка на Авито под ключ">
     <meta name="twitter:description" content="Формируем файл автозагрузки из вашего ассортимента, публикуем товары на Авито и обучаем команду.">
-    <meta name="twitter:image" content="https://service-plitka.ru/og-image.jpg">
+    <meta name="twitter:image" content="{{Storage::disk('no_image')->url('auto.png')}}">
     <meta name="twitter:image:alt" content="АвтоЛоад — автозагрузка на Авито">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
