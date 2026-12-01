@@ -36,6 +36,10 @@ Route::get('/contacts', function () {
     return view('contacts');
 })->name('contacts');
 
+Route::get('/autoload', function () {
+    return view('autoload');
+})->name('autoload');
+
 Route::get('/laparet', [ProductController::class, 'laparet'])->name('laparet.index');
 Route::get('/cersanit', [ProductController::class, 'cersanit'])->name('cersanit.index');
 Route::get('/vitra', [ProductController::class, 'vitra'])->name('vitra.index');
