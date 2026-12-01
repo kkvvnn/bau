@@ -16,7 +16,7 @@
     <meta property="og:locale" content="ru_RU">
     <meta property="og:url" content="https://service-plitka.ru/">
     <meta property="og:title" content="АвтоЛоад — автозагрузка на Авито под ключ">
-    <meta property="og:description" content="Формируем файл автозагрузки из вашего ассортимента, публикуем товары на Авито и обучаем команду. Больше объявлений — больше заявок.">
+    <meta property="og:description" content="Формируем файл автозагрузки из вашего ассортимента, публикуем товары на Авито и обучаем команду.">
     <meta property="og:image" content="https://service-plitka.ru/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
