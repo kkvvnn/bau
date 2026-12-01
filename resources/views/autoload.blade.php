@@ -5,6 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>АвтоЛоад — автозагрузка на Авито под ключ</title>
     <meta name="description" content="Формируем файл автозагрузки из вашего ассортимента, загружаем товары на Авито и обучаем вашу команду. Больше объявлений — больше клиентов.">
+
+    <!-- ===== Канонический URL и цвет темы ===== -->
+    <link rel="canonical" href="https://service-plitka.ru/">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- ===== Open Graph: Telegram, WhatsApp, VK, Facebook ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="АвтоЛоад">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="https://service-plitka.ru/">
+    <meta property="og:title" content="АвтоЛоад — автозагрузка на Авито под ключ">
+    <meta property="og:description" content="Формируем файл автозагрузки из вашего ассортимента, публикуем товары на Авито и обучаем команду. Больше объявлений — больше заявок.">
+    <meta property="og:image" content="https://service-plitka.ru/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="АвтоЛоад — автозагрузка на Авито: файл, публикация, обучение">
+
+    <!-- ===== Twitter / X ===== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="АвтоЛоад — автозагрузка на Авито под ключ">
+    <meta name="twitter:description" content="Формируем файл автозагрузки из вашего ассортимента, публикуем товары на Авито и обучаем команду.">
+    <meta name="twitter:image" content="https://service-plitka.ru/og-image.jpg">
+    <meta name="twitter:image:alt" content="АвтоЛоад — автозагрузка на Авито">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
