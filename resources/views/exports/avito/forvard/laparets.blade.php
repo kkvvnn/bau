@@ -695,6 +695,7 @@
         <td>{{ $WholesaleMeasureUnit }}</td>                    {{-- WholesaleMeasureUnit --}}
         <td>{{ $WholesaleDiscountLadderType }}</td>             {{-- WholesaleDiscountLadderType --}}
         <td>{!! nl2br($DiscountLadderList) !!}</td>             {{-- DiscountLadderList --}}
+        <td>{{ $VideoFileURL }}</td>                            {{-- VideoFileURL --}}
         <td>{{ $TNVED }}</td>                                   {{-- TNVED --}}
         <td>{{ $OKPD2 }}</td>                                   {{-- OKPD2 --}}
     </tr>
