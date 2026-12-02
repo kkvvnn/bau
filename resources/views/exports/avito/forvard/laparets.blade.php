@@ -561,7 +561,7 @@
         $Promo = 'Manual';
         $PromoManualOptions = '|6|500';
 
-        $PromoBidcorrectionsPlacement = '1,2';
+        $PromoBidcorrectionsPlacement = '1,8';
 
 //        $Promo = '';
 //        $PromoManualOptions = '';
