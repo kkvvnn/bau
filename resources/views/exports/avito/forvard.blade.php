@@ -67,6 +67,8 @@
         <th>WholesaleDiscountLadderType</th>
         <th>DiscountLadderList</th>
         <th>VideoFileURL</th>
+        <th>TNVED</th>
+        <th>OKPD2</th>
     </tr>
     </thead>
     <tbody>

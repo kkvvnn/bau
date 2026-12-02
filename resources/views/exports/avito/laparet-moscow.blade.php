@@ -75,10 +75,10 @@
         $address_id = '101202135';
     @endphp
 
-    @include('exports.avito.laparet-moscow.laparets')
+{{--    @include('exports.avito.laparet-moscow.laparets')--}}
     @include('exports.avito.laparet-moscow.olds')
-    @include('exports.avito.laparet-moscow.pixmosaic')
-    @include('exports.avito.laparet-moscow.leedo')
+{{--    @include('exports.avito.laparet-moscow.pixmosaic')--}}
+{{--    @include('exports.avito.laparet-moscow.leedo')--}}
 
 
     </tbody>

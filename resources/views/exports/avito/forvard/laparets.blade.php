@@ -613,6 +613,11 @@
 //        }
     @endphp
 
+    @php
+        $TNVED = '6907 21 900 9';
+        $OKPD2 = '23.31.10.122';
+    @endphp
+
 {{--    @php--}}
 {{--        if ($product->Element_Code == 'х9999316107') {--}}
 {{--            $WholesaleType = 'Да';--}}
@@ -690,7 +695,8 @@
         <td>{{ $WholesaleMeasureUnit }}</td>                    {{-- WholesaleMeasureUnit --}}
         <td>{{ $WholesaleDiscountLadderType }}</td>             {{-- WholesaleDiscountLadderType --}}
         <td>{!! nl2br($DiscountLadderList) !!}</td>             {{-- DiscountLadderList --}}
-        <td>{{ $VideoFileURL }}</td>                            {{-- VideoFileURL --}}
+        <td>{{ $TNVED }}</td>                                   {{-- TNVED --}}
+        <td>{{ $OKPD2 }}</td>                                   {{-- OKPD2 --}}
     </tr>
 @endforeach
 {{------------------END-BAUSERVICE--------------------}}

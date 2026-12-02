@@ -148,8 +148,8 @@ class AvitoController extends Controller
                 $data['color'] = 'text-bg-warning';
                 $data['title'] = 'Автозагрузка Авито FORVARD';
                 $data['phone'] = '89150072659';
-                $data['manager_name'] = 'Менеджер';
-                $data['address'] = 'пгт. Новоивановское, Западная ул., с100';
+                $data['manager_name'] = 'Светлана';
+                $data['address'] = 'Московская область, Одинцовский городской округ, посёлок городского типа Новоивановское, Западная улица, с100';
                 $data['communication'] = [
                     'phone_and_message' => '',
                     'only_message' => 'selected',
