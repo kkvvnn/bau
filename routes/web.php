@@ -70,6 +70,7 @@ Route::prefix('avito')
     Route::post('/main', [AvitoController::class, 'export_main']);
     Route::post('/laparet-moscow', [AvitoController::class, 'export_laparet_moscow']);
     Route::post('/forvard', [AvitoController::class, 'export_forvard']);
+    Route::post('/kultura-granita', [AvitoController::class, 'export_kultura_granita']);
     Route::post('/laparet-kazan', [AvitoController::class, 'export_laparet_kazan']);
     Route::post('/millennium', [AvitoController::class, 'export_millennium']);
 

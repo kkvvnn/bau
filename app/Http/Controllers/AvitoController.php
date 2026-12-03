@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exports\AvitoExport;
 use App\Exports\AvitoForvardExport;
 use App\Exports\AvitoKazanExport;
+use App\Exports\AvitoKulturaGranitaExport;
 use App\Exports\AvitoLaparetMoscowExport;
 use App\Exports\AvitoMillenniumExport;
 use App\Imports\AvitoTwoExcelImport;
@@ -32,6 +33,23 @@ class AvitoController extends Controller
 
         $url = Storage::disk('avito')->url($filename);
         $type = 'main';
+        return view('exports.avito.url', compact('url', 'type'));
+    }
+
+    /**
+     * @throws Exception
+     * @throws \PhpOffice\PhpSpreadsheet\Writer\Exception
+     */
+    public function export_kultura_granita(Request $request): View
+    {
+        set_time_limit(300);
+        $data = $request->except(['_token']);
+
+        $filename = 'avito/kg/KULTURA-GRANITA-'.date('Y-m-d_His').'.xlsx';
+        Excel::store(new AvitoKulturaGranitaExport($data), $filename, 'avito');
+
+        $url = Storage::disk('avito')->url($filename);
+        $type = 'kultura-granita';
         return view('exports.avito.url', compact('url', 'type'));
     }
 
@@ -122,6 +140,20 @@ class AvitoController extends Controller
                 $data['color'] = 'text-bg-secondary';
                 $data['title'] = 'Автозагрузка Авито Напольные Решения';
                 $data['phone'] = '89197697802';
+                $data['manager_name'] = 'Владимир';
+                $data['address'] = 'Москва, Славянский б-р, 9к1';
+//                $data['address'] = 'Москва, Филёвская линия, метро Фили';
+//                $data['address'] = 'Москва, Можайское шоссе, 42';
+                $data['communication'] = [
+                    'phone_and_message' => 'selected',
+                    'only_message' => '',
+                    'only_phone' => '',
+                ];
+                break;
+            case 'kultura-granita':
+                $data['color'] = 'text-bg-secondary';
+                $data['title'] = 'Автозагрузка Авито Культура Гранита';
+                $data['phone'] = '89991234567';
                 $data['manager_name'] = 'Владимир';
                 $data['address'] = 'Москва, Славянский б-р, 9к1';
 //                $data['address'] = 'Москва, Филёвская линия, метро Фили';
