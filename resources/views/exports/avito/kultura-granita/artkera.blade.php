@@ -411,20 +411,29 @@
 
     @php
 
-        if ($product->square_in_pack) {
-            $meters_in_pack = $product->square_in_pack;
-        } else {
-            $meters_in_pack = '1.44';
-        }
+//        if ($product->square_in_pack) {
+//            $meters_in_pack = $product->square_in_pack;
+//        } else {
+//            $meters_in_pack = '1.44';
+//        }
 
-        $WholesaleType = 'Да';
-        $WholesaleMinOrderType = 'От количества';
-        $WholesaleMinOrderCount = '2';
-        $WholesalePacking = 'Упаковка';
+        $WholesaleType = 'Нет';
+        $WholesaleMinOrderType = '';
+        $WholesaleMinOrderCount = '';
+        $WholesalePacking = '';
         $WholesalePackingCount = '';
-        $WholesaleMeasureUnit = 'Штука';
-        $WholesaleDiscountLadderType = 'Зависит от количества';
-        $DiscountLadderList = '100|10';
+        $WholesaleMeasureUnit = '';
+        $WholesaleDiscountLadderType = '';
+        $DiscountLadderList = '';
+
+//        $WholesaleType = 'Да';
+//        $WholesaleMinOrderType = 'От количества';
+//        $WholesaleMinOrderCount = '2';
+//        $WholesalePacking = 'Упаковка';
+//        $WholesalePackingCount = '';
+//        $WholesaleMeasureUnit = 'Штука';
+//        $WholesaleDiscountLadderType = 'Зависит от количества';
+//        $DiscountLadderList = '100|10';
 
 //        $WholesaleType = 'Да';
 //        $WholesaleMinOrderType = 'От количества';
