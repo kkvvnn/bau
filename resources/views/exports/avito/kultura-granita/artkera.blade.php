@@ -409,6 +409,24 @@
         $PromoManualOptions = '';
     @endphp
 
+    @php
+
+        if ($product->square_in_pack) {
+            $meters_in_pack = $product->square_in_pack;
+        } else {
+            $meters_in_pack = '1.44';
+        }
+
+        $WholesaleType = 'Да';
+        $WholesaleMinOrderType = 'От количества';
+        $WholesaleMinOrderCount = '2';
+        $WholesalePacking = 'Упаковка';
+        $WholesalePackingCount = $meters_in_pack;
+        $WholesaleMeasureUnit = 'Метр квадратный';
+        $WholesaleDiscountLadderType = 'Зависит от количества';
+        $DiscountLadderList = '100|10';
+    @endphp
+
     <tr>
         <td>{{ $code }}</td>                                    {{-- Id --}}
         <td>{{ $AdStatus }}</td>                                {{-- AdStatus --}}
@@ -416,8 +434,8 @@
         <td>{{ $name }}</td>                                    {{-- ManagerName --}}
         <td></td>                                               {{-- Email --}}
         <td>{{ $phone }}</td>                                   {{-- ContactPhone --}}
-{{--        <td>{{ $address }}</td>                                 --}}{{-- Address --}}
-        <td>{{ $address_id }}</td>                              {{-- SellerAddressID --}}
+        <td>{{ $address }}</td>                                 {{-- Address --}}
+{{--        <td>{{ $address_id }}</td>                              --}}{{-- SellerAddressID --}}
         <td>{{ 'Керамогранит '.$title }}</td>                   {{-- Title --}}
         <td>{{ $description }}</td>                             {{-- Description --}}
         <td>{{ $price }}</td>                                   {{-- Price --}}
@@ -463,6 +481,14 @@
         <td>{{ $VideoFileURL }}</td>                            {{-- VideoFileURL --}}
         <td>{{ $Promo }}</td>                                   {{-- Promo --}}
         <td>{{ $PromoManualOptions }}</td>                      {{-- PromoManualOptions --}}
+        <td>{{ $WholesaleType }}</td>                           {{-- WholesaleType --}}
+        <td>{{ $WholesaleMinOrderType }}</td>                   {{-- WholesaleMinOrderType --}}
+        <td>{{ $WholesaleMinOrderCount }}</td>                  {{-- WholesaleMinOrderCount --}}
+        <td>{{ $WholesalePacking }}</td>                        {{-- WholesalePacking --}}
+        <td>{{ $WholesalePackingCount }}</td>                   {{-- WholesalePackingCount --}}
+        <td>{{ $WholesaleMeasureUnit }}</td>                    {{-- WholesaleMeasureUnit --}}
+        <td>{{ $WholesaleDiscountLadderType }}</td>             {{-- WholesaleDiscountLadderType --}}
+        <td>{{ $DiscountLadderList }}</td>                      {{-- DiscountLadderList --}}
     </tr>
 @endforeach
 {{-----ARTKERA-END----}}

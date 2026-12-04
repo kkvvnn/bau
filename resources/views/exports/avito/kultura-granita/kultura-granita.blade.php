@@ -11,8 +11,8 @@
         <th>ManagerName</th>
         <th>Email</th>
         <th>ContactPhone</th>
-{{--        <th>Address</th>--}}
-        <th>SellerAddressID</th>
+        <th>Address</th>
+{{--        <th>SellerAddressID</th>--}}
         <th>Title</th>
         <th>Description</th>
         <th>Price</th>
@@ -58,6 +58,14 @@
         <th>VideoFileURL</th>
         <th>Promo</th>
         <th>PromoManualOptions</th>
+        <th>WholesaleType</th>
+        <th>WholesaleMinOrderType</th>
+        <th>WholesaleMinOrderCount</th>
+        <th>WholesalePacking</th>
+        <th>WholesalePackingCount</th>
+        <th>WholesaleMeasureUnit</th>
+        <th>WholesaleDiscountLadderType</th>
+        <th>DiscountLadderList</th>
     </tr>
     </thead>
     <tbody>
