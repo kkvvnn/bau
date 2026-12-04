@@ -421,7 +421,7 @@
         $WholesaleMinOrderType = 'От количества';
         $WholesaleMinOrderCount = '2';
         $WholesalePacking = 'Упаковка';
-        $WholesalePackingCount = $meters_in_pack;
+        $WholesalePackingCount = '';
         $WholesaleMeasureUnit = 'Метр квадратный';
         $WholesaleDiscountLadderType = 'Зависит от количества';
         $DiscountLadderList = '100|10';
