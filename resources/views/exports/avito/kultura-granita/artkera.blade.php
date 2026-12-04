@@ -460,8 +460,8 @@
         <td>{{ $image_urls }}</td>                              {{-- ImageUrls --}}
         <td>{{ $video }}</td>                                   {{-- VideoURL --}}
         <td>{{ $contact_method }}</td>                          {{-- ContactMethod --}}
-        <td></td>                                               {{-- Addresses --}}
-        <td></td>                                               {{-- DeliveryAddresses --}}
+{{--        <td></td>                                               --}}{{-- Addresses --}}
+{{--        <td></td>                                               --}}{{-- DeliveryAddresses --}}
         <td>Ремонт и строительство</td>                         {{-- Category --}}
         <td>{{ $PackagingType }}</td>                           {{-- PackagingType --}}
         <td>{{ $PackageQuantity }}</td>                         {{-- PackageQuantity --}}

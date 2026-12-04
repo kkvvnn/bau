@@ -19,8 +19,8 @@
         <th>ImageUrls</th>
         <th>VideoURL</th>
         <th>ContactMethod</th>
-        <th>Addresses</th>
-        <th>DeliveryAddresses</th>
+{{--        <th>Addresses</th>--}}
+{{--        <th>DeliveryAddresses</th>--}}
         <th>Category</th>
         <th>PackagingType</th>
         <th>PackageQuantity</th>
