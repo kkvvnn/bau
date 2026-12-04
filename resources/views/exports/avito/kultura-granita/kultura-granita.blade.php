@@ -24,7 +24,7 @@
         <th>Category</th>
         <th>PackagingType</th>
         <th>PackageQuantity</th>
-        <th>Delivery</th>
+{{--        <th>Delivery</th>--}}
         <th>WeightForDelivery</th>
         <th>LengthForDelivery</th>
         <th>HeightForDelivery</th>

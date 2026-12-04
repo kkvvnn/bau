@@ -422,9 +422,18 @@
         $WholesaleMinOrderCount = '2';
         $WholesalePacking = 'Упаковка';
         $WholesalePackingCount = '';
-        $WholesaleMeasureUnit = 'Метр квадратный';
+        $WholesaleMeasureUnit = 'Штука';
         $WholesaleDiscountLadderType = 'Зависит от количества';
         $DiscountLadderList = '100|10';
+
+//        $WholesaleType = 'Да';
+//        $WholesaleMinOrderType = 'От количества';
+//        $WholesaleMinOrderCount = '2';
+//        $WholesalePacking = 'Упаковка';
+//        $WholesalePackingCount = '';
+//        $WholesaleMeasureUnit = 'Метр квадратный';
+//        $WholesaleDiscountLadderType = 'Зависит от количества';
+//        $DiscountLadderList = '100|10';
     @endphp
 
     <tr>
@@ -447,7 +456,7 @@
         <td>Ремонт и строительство</td>                         {{-- Category --}}
         <td>{{ $PackagingType }}</td>                           {{-- PackagingType --}}
         <td>{{ $PackageQuantity }}</td>                         {{-- PackageQuantity --}}
-        <td>{{ $Delivery }}</td>                                {{-- Delivery --}}
+{{--        <td>{{ $Delivery }}</td>                                --}}{{-- Delivery --}}
         <td>{{ $WeightForDelivery }}</td>                       {{-- WeightForDelivery --}}
         <td>{{ $LengthForDelivery }}</td>                       {{-- LengthForDelivery --}}
         <td>{{ $HeightForDelivery }}</td>                       {{-- HeightForDelivery --}}
