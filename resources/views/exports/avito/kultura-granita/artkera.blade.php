@@ -250,7 +250,7 @@
 //                        $description .= '<li><strong>Рельеф: </strong>' . $product->Рельеф . '</li>';
 //                        }
                         if($product->packing && $product->square_in_pack) {
-                        $description .= '<li>В упаковке: ' . $product->packing . ' шт = ' .$product->square_in_pack. ' м2</li>';
+                        $description .= '<li>В упаковке: ' . $product->packing . ' шт (' .$product->square_in_pack. ' м2)</li>';
                         }
 //                        if($product->square_in_pack) {
 //                        $description .= '<li><strong>В упаковке: </strong>' . $product->square_in_pack . ' м2</li>';
