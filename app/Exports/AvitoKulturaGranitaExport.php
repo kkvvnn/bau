@@ -55,6 +55,7 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
                 $query->where('height', '>=', 570);
                 $query->where('width', '>=', 570);
             })
+            ->whereIn('artikul', ['GFU04RLT07R', 'GP40AMD13L', '60120TLN01P', 'D120256LG', '60120PFC15M'])
             ->where([
                 ['title', 'not like', '%анно%'],
                 ['artikul', '!=', 'GFU60120SPR08R'],
