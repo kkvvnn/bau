@@ -153,11 +153,9 @@ class AvitoController extends Controller
             case 'kultura-granita':
                 $data['color'] = 'text-bg-secondary';
                 $data['title'] = 'Автозагрузка Авито Культура Гранита';
-                $data['phone'] = '89991234567';
-                $data['manager_name'] = 'Владимир';
-                $data['address'] = 'Москва, Славянский б-р, 9к1';
-//                $data['address'] = 'Москва, Филёвская линия, метро Фили';
-//                $data['address'] = 'Москва, Можайское шоссе, 42';
+                $data['phone'] = '89154961651';
+                $data['manager_name'] = 'Даниил';
+                $data['address'] = 'Московская область, Пушкино, улица Александра Меня, 3';
                 $data['communication'] = [
                     'phone_and_message' => 'selected',
                     'only_message' => '',
