@@ -45,10 +45,15 @@ class AvitoController extends Controller
         set_time_limit(300);
         $data = $request->except(['_token']);
 
-        $filename = 'avito/kg/KULTURA-GRANITA-'.date('Y-m-d_His').'.xlsx';
-        Excel::store(new AvitoKulturaGranitaExport($data), $filename, 'avito');
+        $timestamped = 'avito/kg/KULTURA-GRANITA-'.now()->format('Y-m-d_His').'.xlsx';
+        Excel::store(new AvitoKulturaGranitaExport($data), $timestamped, 'avito');
 
-        $url = Storage::disk('avito')->url($filename);
+        Storage::disk('avito')->copy(
+            $timestamped,
+            'avito/kg/KULTURA-GRANITA.xlsx'
+        );
+
+        $url = Storage::disk('avito')->url('avito/kg/KULTURA-GRANITA.xlsx');
         $type = 'kultura-granita';
         return view('exports.avito.url', compact('url', 'type'));
     }
