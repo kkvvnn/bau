@@ -24,10 +24,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/4444', function () {
-    echo '4444';
-});
-
 Route::resource('discounts', \App\Http\Controllers\DiscountController::class);
 
 //----- BAUSERVICE -----
