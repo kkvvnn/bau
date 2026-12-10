@@ -56,7 +56,7 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
                 $query->orWhere('Producer_Brand', 'Ceradim');
             })
             ->whereColumn('RMPrice', '>', 'Price')
-            ->limit(10)
+//            ->limit(10)
             ->get()
             ->filter(function (Product $product) {
                 $length = (int)$product->Lenght;
@@ -68,7 +68,8 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
                     || ($length >= 119 && $length <= 121 && $height >= 119 && $height <= 121)       //120x120
                     || ($length >= 119 && $length <= 121 && $height >= 19 && $height <= 21)         //20x120
                     || ($length >= 59 && $length <= 61 && $height >= 14 && $height <= 16);          //15x60
-            });
+            })->take(10);
+
 
 //      ====================ARTKERA===================
         $altacera = ArtkeraTovarAvailable::whereHas('price', function($price) {
