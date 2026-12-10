@@ -111,9 +111,9 @@
                 $PackageQuantity = avito_package_quantity(round($product->square_in_pack, 2));
             }
 
-            if ($product->artikul == '60120MIT15' || $product->artikul == '60120GRY11') {
-                $PackageQuantity = avito_package_quantity(round($product->square_in_pack, 2));
-            }
+//            if ($product->artikul == '60120MIT15' || $product->artikul == '60120GRY11') {
+//                $PackageQuantity = avito_package_quantity(round($product->square_in_pack, 2));
+//            }
 
 //            if ($is_big_format && (avito_packaging_type($product->unit) == 'Упаковка')) {
 //                    $square_one_tile = ((float)$Length / 100) * ((float)$Width / 100);
@@ -410,6 +410,11 @@
     @endphp
 
     @php
+        $MultiItem = 'Нет';
+        $MultiName = '';
+    @endphp
+
+    @php
 
 //        if ($product->square_in_pack) {
 //            $meters_in_pack = $product->square_in_pack;
@@ -507,6 +512,8 @@
         <td>{{ $WholesaleMeasureUnit }}</td>                    {{-- WholesaleMeasureUnit --}}
         <td>{{ $WholesaleDiscountLadderType }}</td>             {{-- WholesaleDiscountLadderType --}}
         <td>{{ $DiscountLadderList }}</td>                      {{-- DiscountLadderList --}}
+        <td>{{ $MultiItem }}</td>                               {{-- MultiItem --}}
+        <td>{{ $MultiName }}</td>                               {{-- MultiName --}}
     </tr>
 @endforeach
 {{-----ARTKERA-END----}}

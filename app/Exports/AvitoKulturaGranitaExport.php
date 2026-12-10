@@ -39,6 +39,37 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
     {
         set_time_limit(300);
 
+        $laparets = Product::where([
+            ['GroupProduct', '01 Плитка'],
+            ['Element_code', '!=', 'х9999282648'],
+            ['Name', 'not like', '%ставк%'],
+            ['Name', 'not like', '%ступен%'],
+            ['Name', 'not like', '%пецэлем%'],
+            ['Name', 'not like', '%Панно%'],
+            ['balanceCount', '>=', 5],
+            ['RMPrice', '>=', 1500],
+            ['RMPrice', '!=', ''],
+            ['Picture', '!=', ''],
+        ])
+            ->where(function (Builder $query) {
+                $query->where('Producer_Brand', 'Laparet');
+                $query->orWhere('Producer_Brand', 'Ceradim');
+            })
+            ->whereColumn('RMPrice', '>', 'Price')
+            ->limit(10)
+            ->get()
+            ->filter(function (Product $product) {
+                $length = (int)$product->Lenght;
+                $height = (int)$product->Height;
+                return ($length >= 119 && $length <= 121 && $height >= 59 && $height <= 61)         //60x120
+                    || ($length >= 59 && $length <= 61 && $height >= 59 && $height <= 61)           //60x60
+                    || ($length >= 79 && $length <= 81 && $height >= 79 && $height <= 81)           //80x80
+                    || ($length >= 159 && $length <= 161 && $height >= 79 && $height <= 81)         //80x160
+                    || ($length >= 119 && $length <= 121 && $height >= 119 && $height <= 121)       //120x120
+                    || ($length >= 119 && $length <= 121 && $height >= 19 && $height <= 21)         //20x120
+                    || ($length >= 59 && $length <= 61 && $height >= 14 && $height <= 16);          //15x60
+            });
+
 //      ====================ARTKERA===================
         $altacera = ArtkeraTovarAvailable::whereHas('price', function($price) {
                 $price->where('price', '>=', 1300);  //NEW YEAR!!!!!!!!!!!
@@ -65,6 +96,15 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
                 ['artikul', '!=', 'GFU6060TTM00R'],
                 ['artikul', '!=', 'GFU6060TTM07R'],
                 ['artikul', '!=', 'TWA11BTQ007'],
+
+                ['artikul', '!=', 'GFU60120SPR14R'],
+                ['artikul', '!=', 'GFU6060APL40L'],
+                ['artikul', '!=', 'GFU60120SPR04R'],
+                ['artikul', '!=', 'GFU6060SPR70R'],
+                ['artikul', '!=', 'GFU6060TTM20R'],
+                ['artikul', '!=', 'GFU60120DRV70R'],
+                ['artikul', '!=', 'GFU60120BTP07R'],
+                ['artikul', '!=', 'GFU60120SPR70R'],
             ])
 //            ->limit(10)
             ->get();
@@ -110,6 +150,16 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
             'additional' => 'По умолчанию',
         ];
 
+        $discounts_all['Laparet'] = [
+            'discount' => 0,
+            'additional' => 'По умолчанию',
+        ];
+
+        $discounts_all['Ceradim'] = [
+            'discount' => 0,
+            'additional' => 'По умолчанию',
+        ];
+
 
 
 //        dd($discounts_all);
@@ -120,6 +170,8 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
         return view('exports.avito.kultura-granita.kultura-granita', [
 
             'altacera' => $altacera,
+//            'altacera' => [],
+            'laparets' => $laparets,
 
             'phone' => $this->phone,
             'name' => $this->name,

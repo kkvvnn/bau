@@ -162,8 +162,9 @@ class ProductController extends Controller
         $type = 'Ceradim';
 
 
-         $products = Product::has('originals')
-         ->where([
+//         $products = Product::has('originals')
+//         ->where([
+         $products = Product::where([
              ['GroupProduct', '01 Плитка'],
              ['Name', 'not like', '%ставк%'],
              ['Name', 'not like', '%ступен%'],

@@ -66,6 +66,8 @@
         <th>WholesaleMeasureUnit</th>
         <th>WholesaleDiscountLadderType</th>
         <th>DiscountLadderList</th>
+        <th>MultiItem</th>
+        <th>MultiName</th>
     </tr>
     </thead>
     <tbody>
@@ -76,6 +78,7 @@
     @endphp
 
     @include('exports.avito.kultura-granita.artkera') //READY
+    @include('exports.avito.kultura-granita.laparets') //READY
 
 
     </tbody>

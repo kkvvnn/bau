@@ -50,10 +50,10 @@ class AvitoController extends Controller
 
         Storage::disk('avito')->copy(
             $timestamped,
-            'avito/kg/KULTURA-GRANITA.xlsx'
+            'avito/kg/KULTURA-GRANITA_'.now()->format('d-m-Y').'.xlsx'
         );
 
-        $url = Storage::disk('avito')->url('avito/kg/KULTURA-GRANITA.xlsx');
+        $url = Storage::disk('avito')->url('avito/kg/KULTURA-GRANITA_'.now()->format('d-m-Y').'.xlsx');
         $type = 'kultura-granita';
         return view('exports.avito.url', compact('url', 'type'));
     }
