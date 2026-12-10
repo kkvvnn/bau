@@ -68,7 +68,7 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
                     || ($length >= 119 && $length <= 121 && $height >= 119 && $height <= 121)       //120x120
                     || ($length >= 119 && $length <= 121 && $height >= 19 && $height <= 21)         //20x120
                     || ($length >= 59 && $length <= 61 && $height >= 14 && $height <= 16);          //15x60
-            })->take(10);
+            });
 
 
 //      ====================ARTKERA===================
