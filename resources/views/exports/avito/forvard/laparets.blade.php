@@ -127,6 +127,8 @@
                 $brand_name = 'Лапарет';
             } elseif ($brand_name == 'Ceradim') {
                 $brand_name = 'Керадим';
+            } else {
+                $brand_name = '';
             }
         }
 
