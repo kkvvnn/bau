@@ -561,7 +561,7 @@
 
     @php
         $Promo = 'Manual';
-        $PromoManualOptions = '|6|500';
+        $PromoManualOptions = '|8|500';
 
 //        $PromoBidcorrectionsPlacement = '1,8';
         $PromoBidcorrectionsPlacement = '';
