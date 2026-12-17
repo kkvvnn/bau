@@ -75,7 +75,8 @@
 
     @php
         $TargetAudience = 'Частные лица';
-        $address_id = '101911458';
+//        $address_id = '101911458'; //Можайка
+        $address_id = '101917488';
     @endphp
 
     @include('exports.avito.forvard.laparets')

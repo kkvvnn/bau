@@ -186,8 +186,8 @@ class AvitoController extends Controller
                 $data['manager_name'] = 'Светлана';
                 $data['address'] = 'Московская область, Одинцовский городской округ, посёлок городского типа Новоивановское, Западная улица, с100';
                 $data['communication'] = [
-                    'phone_and_message' => '',
-                    'only_message' => 'selected',
+                    'phone_and_message' => 'selected',
+                    'only_message' => '',
                     'only_phone' => '',
                 ];
                 break;
