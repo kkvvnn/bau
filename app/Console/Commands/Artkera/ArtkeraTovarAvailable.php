@@ -38,7 +38,7 @@ class ArtkeraTovarAvailable extends Command
         $use_territory = [
             'Москва',
             'Казань',
-//            'Санкт-Петербург',
+            'Санкт-Петербург',
 //            'Краснодар',
             'Самара',
 //            'Ростов-на-Дону',
