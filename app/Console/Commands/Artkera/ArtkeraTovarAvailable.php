@@ -200,17 +200,17 @@ class ArtkeraTovarAvailable extends Command
                 }
 
 //                                            SPB
-                if ($balance['depot_id'] == $depots_list['Склад СанктПетербург']) {
-                    $balance_spb = (float)$balance['free_balance'];
-                    $balance_spb_reserve = (float)$balance['reserve'];
-                }
-                if ($balance['depot_id'] == $depots_list['Товары в пути (на СанктПетербург)']) {
-                    $balance_spb_way = (float)$balance['free_balance'];
-                }
-                if ($balance['depot_id'] == $depots_list['Склад СанктПетербургЛИКВИДАЦИЯ']) {
-                    $balance_spb_sale = (float)$balance['free_balance'];
-                    $balance_spb_sale_reserve = (float)$balance['reserve'];
-                }
+//                if ($balance['depot_id'] == $depots_list['Склад СанктПетербург']) {
+//                    $balance_spb = (float)$balance['free_balance'];
+//                    $balance_spb_reserve = (float)$balance['reserve'];
+//                }
+//                if ($balance['depot_id'] == $depots_list['Товары в пути (на СанктПетербург)']) {
+//                    $balance_spb_way = (float)$balance['free_balance'];
+//                }
+//                if ($balance['depot_id'] == $depots_list['Склад СанктПетербургЛИКВИДАЦИЯ']) {
+//                    $balance_spb_sale = (float)$balance['free_balance'];
+//                    $balance_spb_sale_reserve = (float)$balance['reserve'];
+//                }
 
 //                                            SAMARA
 //                if ($balance['depot_id'] == $depots_list['Склад Самара']) {
