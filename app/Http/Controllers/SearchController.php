@@ -77,14 +77,14 @@ class SearchController extends Controller
 //            ]);
 //        }
 
-        $ntceramic = NtCeramicNoImgs::where('title', 'LIKE', $name)->orWhere('vendor_code', 'LIKE', $name)->paginate(15);
-        $ntceramic->appends(['name' => $name]);
-        if (count($ntceramic)) {
-            return view('ntceramic.index', [
-                'products' => $ntceramic,
-                'search_name' => $search_name,
-            ]);
-        }
+//        $ntceramic = NtCeramicNoImgs::where('title', 'LIKE', $name)->orWhere('vendor_code', 'LIKE', $name)->paginate(15);
+//        $ntceramic->appends(['name' => $name]);
+//        if (count($ntceramic)) {
+//            return view('ntceramic.index', [
+//                'products' => $ntceramic,
+//                'search_name' => $search_name,
+//            ]);
+//        }
 
         $absolut_gres = AbsolutGresScrap::where('title', 'LIKE', $name)->orWhere('vendor_code', 'LIKE', $name)->paginate(15);
         $absolut_gres->appends(['name' => $name]);
