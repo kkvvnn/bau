@@ -375,8 +375,8 @@ return [
             'host' => '92.53.96.128',
 //            'host' => 'vh400.timeweb.ru',
             'username' => 'leedoceram_nomenkl',
-//            'password' => 'Zagruzka789',
-            'password' => 'JfPNkd2A',
+            'password' => 'Zagruzka789',
+//            'password' => 'JfPNkd2A',
 
             // Optional FTP Settings...
             'port' => 21,
