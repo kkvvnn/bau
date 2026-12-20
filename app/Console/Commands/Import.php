@@ -28,7 +28,7 @@ class Import extends Command
         $this->call('bauservice:import');
         $this->call('artkera:import');
         $this->call('leedo:import');
-        $this->call('artcenter:import');
+//        $this->call('artcenter:import');
         $this->call('rusplitka:import');
         $this->call('belleza:import');
 //        $this->call('keramopro:import');
