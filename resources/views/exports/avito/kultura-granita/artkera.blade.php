@@ -450,6 +450,12 @@
 //        $DiscountLadderList = '100|10';
     @endphp
 
+    @php
+        $adId = $product->artikul; // ID объявления из вашего источника
+
+        $address_use = $address_list[crc32($adId) % count($address_list)];
+    @endphp
+
     <tr>
         <td>{{ $code }}</td>                                    {{-- Id --}}
         <td>{{ $AdStatus }}</td>                                {{-- AdStatus --}}
@@ -457,7 +463,7 @@
         <td>{{ $name }}</td>                                    {{-- ManagerName --}}
         <td></td>                                               {{-- Email --}}
         <td>{{ $phone }}</td>                                   {{-- ContactPhone --}}
-        <td>{{ $address }}</td>                                 {{-- Address --}}
+        <td>{{ $address_use }}</td>                             {{-- Address --}}
 {{--        <td>{{ $address_id }}</td>                              --}}{{-- SellerAddressID --}}
         <td>{{ 'Керамогранит '.$title }}</td>                   {{-- Title --}}
         <td>{{ $description }}</td>                             {{-- Description --}}

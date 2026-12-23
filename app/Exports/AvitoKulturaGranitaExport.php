@@ -107,6 +107,7 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
                 ['artikul', '!=', 'GFU6060DRV70R'],
                 ['artikul', '!=', 'GFU60120BTP07R'],
                 ['artikul', '!=', 'GFU60120SPR70R'],
+                ['artikul', '!=', 'GFU6060SPR04R'],
             ])
 //            ->limit(10)
             ->get();
