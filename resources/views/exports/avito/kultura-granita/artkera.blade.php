@@ -132,6 +132,35 @@
                     $title = str_replace(' Керамогранит', '', $product->title);
                     $title = str_replace('Архив', '', $title);
 
+                    $color_add = [
+                        'GFU60120URL04L' => 'светло-бежевый',
+                        'GFU60120URL14L' => 'бежевый',
+                        'GFU60120URL44L' => 'коричневый',
+                        'GFU60120URL77L' => 'серый',
+                        'GFU60120URL70L' => 'светло-серый',
+                        'GFU60120URL72L' => 'темно-серый',
+
+                        'GFU60120SBR44L' => 'коричневый',
+                        'GFU60120SBR77L' => 'черный',
+                        'GFU60120SBR04L' => 'бежевый',
+                        'GFU60120SBR07L' => 'светло-серый',
+                        'GFU60120SBR70L' => 'серый',
+                    ];
+
+                    $artikul = trim((string)($product->artikul ?? ''));
+
+                    if (isset($color_add[$artikul])) {
+                        $_color = $color_add[$artikul];
+
+                        if (mb_strpos($title, $artikul) !== false) {
+                            // было: ... 600x1200 GFU60120URL04L
+                            // станет: ... 600x1200, светло-бежевый, арт. GFU60120URL04L
+                            $title = str_replace($artikul, $_color . ' ' . $artikul, $title);
+                        } else {
+                            $title .= ', ' . $_color . ' ' . $artikul;
+                        }
+                    }
+
         //              ------------------------------------------FOTO-------------------------------------
                     $images = [];
                     if (isset($product->images->images)) {
