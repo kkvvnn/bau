@@ -56,6 +56,7 @@ class AvitoKulturaGranitaExport extends DefaultValueBinder implements FromView, 
                 $query->orWhere('Producer_Brand', 'Ceradim');
             })
             ->whereColumn('RMPrice', '>', 'Price')
+            ->orWhereIn('Element_Code', ['х9999311038', 'х9999311034', 'х9999311432', 'х9999311036'])
 //            ->limit(10)
             ->get()
             ->filter(function (Product $product) {
