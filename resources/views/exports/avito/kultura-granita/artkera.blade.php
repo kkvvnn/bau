@@ -433,9 +433,6 @@
 
     @php
         $VideoFileURL = '';
-
-        $Promo = '';
-        $PromoManualOptions = '';
     @endphp
 
     @php
@@ -483,6 +480,22 @@
         $adId = $product->artikul; // ID объявления из вашего источника
 
         $address_use = $address_list[crc32($adId) % count($address_list)];
+    @endphp
+
+    @php
+        $Promo = 'Manual';
+//        $PromoManualOptions = '|7|500<br>|7|500';
+
+        if (str_contains($address_use, 'Москва') !== false) {
+            $PromoManualOptions = '|7|500<br>Пушкино|7|500';
+        } else if (str_contains($address_use, 'Пушкино') !== false) {
+            $PromoManualOptions = '|7|500<br>Москва|7|500';
+        } else {
+            $PromoManualOptions = 'Москва|7|500<br>Пушкино|7|500';
+        }
+
+//        $Promo = '';
+//        $PromoManualOptions = '';
     @endphp
 
     <tr>
@@ -538,7 +551,7 @@
         <td>{{ $TargetAudience }}</td>                          {{-- TargetAudience --}}
         <td>{{ $VideoFileURL }}</td>                            {{-- VideoFileURL --}}
         <td>{{ $Promo }}</td>                                   {{-- Promo --}}
-        <td>{{ $PromoManualOptions }}</td>                      {{-- PromoManualOptions --}}
+        <td>{!! nl2br($PromoManualOptions) !!}</td>             {{-- PromoManualOptions --}}
         <td>{{ $WholesaleType }}</td>                           {{-- WholesaleType --}}
         <td>{{ $WholesaleMinOrderType }}</td>                   {{-- WholesaleMinOrderType --}}
         <td>{{ $WholesaleMinOrderCount }}</td>                  {{-- WholesaleMinOrderCount --}}
