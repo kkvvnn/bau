@@ -477,11 +477,11 @@
 //        $PromoManualOptions = '|7|500<br>|7|500';
 
         if (str_contains($address_use, 'Москва') !== false) {
-            $PromoManualOptions = '|7|500<br>Пушкино|7|500';
+            $PromoManualOptions = '|7|500<br>Московская область|7|500';
         } else if (str_contains($address_use, 'Пушкино') !== false) {
-            $PromoManualOptions = '|7|500<br>Москва|7|500';
+            $PromoManualOptions = '|7|500<br>Москва|7|500<br>Московская область|7|500';
         } else {
-            $PromoManualOptions = 'Москва|7|500<br>Пушкино|7|500';
+            $PromoManualOptions = '|7|500<br>Москва|7|500<br>Московская область|7|500';
         }
 
 //        $Promo = '';
